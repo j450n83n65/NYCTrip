@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYC New Year's Trip | Dec 29 – Jan 2</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for class-based dark mode and Inter font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            nycNavy: '#0f172a',
+            nycSlate: '#1e293b',
+            nycGold: '#f59e0b',
+            nycAmber: '#fbbf24',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Smooth scrolling and subtle scrollbar styling for horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 mb-1.5">
+            <span>🗽</span>
+            <span>Dec 29 – Jan 2</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            NYC New Year's Trip
+          </h1>
+          <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1">
+              <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+              New York Hilton Midtown (1335 6th Ave)
+            </span>
+            <a href="https://www.google.com/maps/search/?api=1&query=New+York+Hilton+Midtown+1335+6th+Ave+New+York+NY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 hover:underline font-medium">
+              Map
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggle" aria-label="Toggle dark and light mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors shrink-0">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Itinerary navigation" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-tab="day1" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Day 1</button>
+        <button data-tab="day2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Day 2</button>
+        <button data-tab="day3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Day 3</button>
+        <button data-tab="day4" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Day 4</button>
+        <button data-tab="day5" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Day 5</button>
+        <button data-tab="all" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">All Days</button>
+        <button data-tab="checklist" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-1.5">
+          <span>Checklist</span>
+          <span id="checklistBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">0/8</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 py-6 pb-20">
+    <!-- Itinerary Views Container -->
+    <div id="itineraryContainer" class="space-y-6"></div>
+
+    <!-- Checklist View Container -->
+    <section id="checklistContainer" class="hidden fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Pre-Trip Checklist</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Saved automatically on this device.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="progressText" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 of 8 done</span>
+            <button id="resetChecklistBtn" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Inline Reset Confirmation (replaces confirm()) -->
+        <div id="resetConfirmBox" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
+          <span class="text-sm text-amber-900 dark:text-amber-200 font-medium">Clear all checked items?</span>
+          <div class="flex items-center gap-2">
+            <button id="cancelResetBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Cancel</button>
+            <button id="confirmResetBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950">Clear All</button>
+          </div>
+        </div>
+
+        <!-- Checklist Items Grouped by Category -->
+        <div id="checklistItems" class="space-y-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="max-w-3xl mx-auto px-4 pb-10 text-center text-xs text-slate-500 dark:text-slate-500">
+    <p>Bookmark this page on your phone for quick access on the go.</p>
+    <p class="mt-1">Tip: Use "Add to Home Screen" in Safari or Chrome for an app-like experience.</p>
+  </footer>
+
+  <!-- App Logic -->
+  <script>
+    // Structured Itinerary Data
+    const itineraryData = [
+      {
+        id: 'day1',
+        label: 'Day 1',
+        dateTitle: 'Day 1 — Tue, Dec 29',
+        subtitle: 'Midtown Arrival & Show Night',
+        area: 'Midtown West & Theater District',
+        emoji: '🎭',
+        items: [
+          {
+            time: '12:00 – 2:30 PM',
+            title: 'Arrive in NYC & Check In',
+            desc: 'Transfer to New York Hilton Midtown (1335 6th Ave), check in or drop bags.',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY',
+            badges: []
+          },
+          {
+            time: 'Afternoon',
+            title: 'Blank Street Coffee',
+            desc: 'Quick coffee pick-me-up (826 7th Ave).',
+            mapQuery: 'Blank Street Coffee 826 7th Ave New York NY',
+            badges: []
+          },
+          {
+            time: 'Late Afternoon',
+            title: 'Times Square & Central Perk Coffee Co.',
+            desc: 'Friends-themed break & orange couch photo (20 Times Square).',
+            mapQuery: 'Central Perk Coffee Co 20 Times Square New York NY',
+            badges: []
+          },
+          {
+            time: '5:00 PM',
+            title: 'Dinner at Din Tai Fung',
+            desc: '1633 Broadway — advance reservation strongly recommended.',
+            mapQuery: 'Din Tai Fung 1633 Broadway New York NY',
+            badges: []
+          },
+          {
+            time: '7:00 PM',
+            title: "It's a Wonderful Life",
+            desc: 'Broadhurst Theatre (235 W 44th St).',
+            mapQuery: 'Broadhurst Theatre 235 W 44th St New York NY',
+            badges: ['Confirmed Show']
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        label: 'Day 2',
+        dateTitle: 'Day 2 — Wed, Dec 30',
+        subtitle: 'Central Park, Theater & Midtown South',
+        area: 'All on foot',
+        emoji: '🌳',
+        items: [
+          {
+            time: '9:00 – 11:30 AM',
+            title: 'Central Park',
+            desc: 'Lower loop highlights: the Pond, the Mall, and Bethesda Terrace.',
+            mapQuery: 'Bethesda Terrace Central Park New York NY',
+            badges: []
+          },
+          {
+            time: '11:30 AM – 1:30 PM',
+            title: 'Lunch & Warm-Up Break',
+            desc: 'Relaxed lunch in Midtown before your matinee show.',
+            mapQuery: '',
+            badges: []
+          },
+          {
+            time: '2:00 PM',
+            title: 'The Outsiders',
+            desc: 'Bernard B. Jacobs Theatre (242 W 45th St).',
+            mapQuery: 'Bernard B Jacobs Theatre 242 W 45th St New York NY',
+            badges: ['Confirmed Show']
+          },
+          {
+            time: 'Late Afternoon',
+            title: 'Liberty Bagels Midtown',
+            desc: '260 W 35th St — closes at 5:00 PM. Grab a hand-rolled bagel on your walk.',
+            mapQuery: 'Liberty Bagels Midtown 260 W 35th St New York NY',
+            badges: []
+          },
+          {
+            time: 'Late Afternoon / Evening',
+            title: 'Empire State Building',
+            desc: '20 W 34th St — extended holiday hours 8:00 AM – 1:00 AM. Reserve timed entry in My CityPASS app.',
+            mapQuery: 'Empire State Building 20 W 34th St New York NY',
+            badges: ['CityPASS #1']
+          },
+          {
+            time: 'Dinner',
+            title: 'Relaxed Dinner in Midtown',
+            desc: 'Unwind near the Empire State Building or back by your hotel.',
+            mapQuery: '',
+            badges: []
+          }
+        ]
+      },
+      {
+        id: 'day3',
+        label: 'Day 3',
+        dateTitle: 'Day 3 — Thu, Dec 31 (NYE)',
+        subtitle: 'Uptown & Downtown Food Tour',
+        area: 'Avoids Midtown NYE barricades',
+        emoji: '🥪',
+        items: [
+          {
+            time: 'Morning',
+            title: "Tom's Restaurant / Seinfeld Diner",
+            desc: '2880 Broadway — classic Morningside Heights breakfast/brunch.',
+            mapQuery: 'Toms Restaurant 2880 Broadway New York NY',
+            badges: []
+          },
+          {
+            time: 'Morning Add-On',
+            title: "Zabar's",
+            desc: '2245 Broadway — iconic Upper West Side market for bagels & snacks.',
+            mapQuery: 'Zabars 2245 Broadway New York NY',
+            badges: ['Optional']
+          },
+          {
+            time: 'Morning Add-On',
+            title: 'Charles Pan-Fried Chicken',
+            desc: '146 W 72nd St — legendary Upper West Side comfort food.',
+            mapQuery: 'Charles Pan-Fried Chicken 146 W 72nd St New York NY',
+            badges: ['Optional']
+          },
+          {
+            time: 'Early Afternoon',
+            title: 'Explore Chinatown & Little Italy',
+            desc: 'Take the subway downtown to wander the festive neighborhood streets.',
+            mapQuery: 'Little Italy Mulberry St New York NY',
+            badges: []
+          },
+          {
+            time: 'Afternoon Add-On',
+            title: "Faicco's Italian Specialties",
+            desc: '260 Bleecker St (West Village) — famous takeout Italian hero to split.',
+            mapQuery: 'Faiccos Italian Specialties 260 Bleecker St New York NY',
+            badges: ['Optional']
+          },
+          {
+            time: 'Afternoon Coffee',
+            title: 'Caffe Paradiso',
+            desc: '202B Elizabeth St (Nolita) — cozy afternoon espresso break.',
+            mapQuery: 'Caffe Paradiso 202B Elizabeth St New York NY',
+            badges: []
+          },
+          {
+            time: 'Late Lunch / Early Dinner',
+            title: "Katz's Delicatessen",
+            desc: '205 E Houston St — iconic Lower East Side pastrami on rye.',
+            mapQuery: 'Katzs Delicatessen 205 E Houston St New York NY',
+            badges: []
+          },
+          {
+            time: 'Late Lunch Add-On',
+            title: 'Russ & Daughters',
+            desc: '179 E Houston St — closes at 4:00 PM. Just half a block west of Katz’s.',
+            mapQuery: 'Russ and Daughters 179 E Houston St New York NY',
+            badges: ['Optional']
+          },
+          {
+            time: 'Evening',
+            title: 'Return to Midtown',
+            desc: 'Head back ahead of New Year’s Eve street closures and barricades.',
+            mapQuery: '',
+            badges: []
+          }
+        ]
+      },
+      {
+        id: 'day4',
+        label: 'Day 4',
+        dateTitle: "Day 4 — Fri, Jan 1 (New Year's Day)",
+        subtitle: 'Sunrise Bridge, Icons & Rockettes',
+        area: 'Brooklyn → Lower Manhattan → Midtown',
+        emoji: '🎆',
+        items: [
+          {
+            time: '6:15 AM',
+            title: 'Leave Hotel for Brooklyn',
+            desc: 'F train from 57th St to York St, or cab/rideshare to the Brooklyn side.',
+            mapQuery: 'York St Subway Station Brooklyn NY',
+            badges: []
+          },
+          {
+            time: '6:45 – 7:45 AM',
+            title: 'Sunrise Walk: Brooklyn Bridge',
+            desc: 'Walk Brooklyn → Manhattan (sunrise ~7:19 AM). Wear windproof layers!',
+            mapQuery: 'Brooklyn Bridge Pedestrian Walkway Brooklyn NY',
+            badges: []
+          },
+          {
+            time: '7:45 – 8:30 AM',
+            title: 'Breakfast in Financial District',
+            desc: 'Warm coffee & breakfast on the 15-minute walk south to Battery Park.',
+            mapQuery: 'Battery Park New York NY',
+            badges: []
+          },
+          {
+            time: 'Morning',
+            title: 'Statue of Liberty & Ellis Island Ferry',
+            desc: 'Statue City Cruises, Battery Park (8:30 AM – 5:00 PM; last ferry 3:30 PM).',
+            mapQuery: 'Statue City Cruises Battery Park New York NY',
+            badges: ['CityPASS #2']
+          },
+          {
+            time: 'Early Afternoon',
+            title: '9/11 Memorial & Museum',
+            desc: '180 Greenwich St. Plaza open 8 AM–8 PM; check CityPASS app for Jan 1 museum hours.',
+            mapQuery: '9/11 Memorial & Museum 180 Greenwich St New York NY',
+            badges: ['CityPASS #3']
+          },
+          {
+            time: 'Mid-Afternoon',
+            title: 'Rest & Warm Up at Hotel',
+            desc: 'Head back to New York Hilton Midtown to recharge before the show.',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY',
+            badges: []
+          },
+          {
+            time: '7:00 PM',
+            title: 'Radio City Rockettes',
+            desc: 'Radio City Music Hall (1260 6th Ave) — right across from your hotel.',
+            mapQuery: 'Radio City Music Hall 1260 6th Ave New York NY',
+            badges: ['Confirmed Show']
+          },
+          {
+            time: 'Post-Show',
+            title: 'Rockefeller Center Lights',
+            desc: 'Step outside after the show to enjoy the illuminated plaza.',
+            mapQuery: 'Rockefeller Center New York NY',
+            badges: []
+          }
+        ]
+      },
+      {
+        id: 'day5',
+        label: 'Day 5',
+        dateTitle: 'Day 5 — Sat, Jan 2',
+        subtitle: 'Midtown Morning & Departure',
+        area: 'Midtown',
+        emoji: '✈️',
+        items: [
+          {
+            time: 'Morning',
+            title: 'Check Out & Daytime Stroll',
+            desc: 'Leave bags at the bell desk and enjoy a relaxed Rockefeller Center daytime stroll.',
+            mapQuery: 'Rockefeller Center New York NY',
+            badges: []
+          },
+          {
+            time: 'Coffee',
+            title: 'Blank Street Coffee',
+            desc: '30 W 57th St — final coffee just north of the hotel.',
+            mapQuery: 'Blank Street Coffee 30 W 57th St New York NY',
+            badges: []
+          },
+          {
+            time: '12:30 – 1:00 PM',
+            title: 'Head to the Airport',
+            desc: 'Retrieve luggage & depart to arrive by 2:00 PM for your 4:00 PM flight.',
+            mapQuery: '',
+            badges: []
+          }
+        ]
+      }
+    ];
+
+    // Checklist Data
+    const checklistData = [
+      {
+        category: 'Bookings & Reservations',
+        items: [
+          { id: 'c1', label: 'Reserve Empire State Building timed entry (Dec 30)', note: 'My CityPASS app' },
+          { id: 'c2', label: 'Reserve Statue City Cruises ferry slot (Jan 1 morning)', note: 'My CityPASS app' },
+          { id: 'c3', label: 'Reserve 9/11 Memorial Museum entry & confirm Jan 1 hours', note: 'My CityPASS app' },
+          { id: 'c4', label: 'Book dinner reservation at Din Tai Fung (Dec 29, 5:00 PM)', note: '1633 Broadway' },
+          { id: 'c5', label: "Double-check all 3 show tickets & QR codes", note: "It's a Wonderful Life, The Outsiders, Rockettes" }
+        ]
+      },
+      {
+        category: 'Transit & Logistics',
+        items: [
+          { id: 'c6', label: "Check NYC subway holiday schedule for New Year's Day morning", note: 'F train 57th St → York St' },
+          { id: 'c7', label: 'Plan airport transfer for Day 5 (Jan 2, 12:30–1:00 PM)', note: 'Arrive by 2:00 PM for 4:00 PM flight' }
+        ]
+      },
+      {
+        category: 'Packing',
+        items: [
+          { id: 'c8', label: 'Pack windproof layers, hat, gloves, and scarf', note: 'For the sunrise Brooklyn Bridge walk' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY_CHECKLIST = 'nyc_trip_checklist_v1';
+    const STORAGE_KEY_THEME = 'nyc_trip_theme_v1';
+
+    let activeTab = 'day1';
+    let checkedState = loadChecklistState();
+
+    // Load saved checklist state from localStorage safely
+    function loadChecklistState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+        return saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChecklistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checkedState));
+      } catch (e) {
+        // Ignore storage errors (e.g., private browsing)
+      }
+    }
+
+    // Badge styling helper
+    function renderBadge(badgeText) {
+      if (badgeText.startsWith('CityPASS')) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-300/70 dark:border-amber-500/40">${badgeText}</span>`;
+      }
+      if (badgeText === 'Confirmed Show') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-500/40">🎟️ ${badgeText}</span>`;
+      }
+      if (badgeText === 'Optional') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Optional</span>`;
+      }
+      return '';
+    }
+
+    // Render a single day card
+    function renderDayCard(day) {
+      const itemsHtml = day.items.map(item => {
+        const isOptional = item.badges.includes('Optional');
+        const mapBtn = item.mapQuery
+          ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 dark:bg-slate-800 dark:hover:bg-amber-500/20 dark:text-slate-300 dark:hover:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors">
+               <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+               </svg>
+               Maps
+             </a>`
+          : '';
+
+        const badgesHtml = item.badges.map(renderBadge).join(' ');
+
+        return `
+          <div class="relative pl-6 pb-5 last:pb-0 group">
+            <!-- Timeline Dot -->
+            <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full ${isOptional ? 'bg-slate-300 dark:bg-slate-600' : 'bg-amber-500 ring-4 ring-amber-500/15'}"></div>
+            <div class="p-3.5 sm:p-4 rounded-xl border transition-colors ${isOptional ? 'bg-slate-50/70 dark:bg-slate-900/40 border-dashed border-slate-300 dark:border-slate-700/80' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">${item.time}</span>
+                    ${badgesHtml}
+                  </div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${item.title}</h3>
+                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.desc}</p>
+                </div>
+                ${mapBtn}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="fade-in bg-slate-100/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 flex items-center justify-center text-2xl shrink-0">
+              ${day.emoji}
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${day.dateTitle}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <span class="font-medium text-slate-800 dark:text-slate-200">${day.subtitle}</span>
+                <span class="mx-1.5 opacity-50">•</span>
+                <span>${day.area}</span>
+              </p>
+            </div>
+          </div>
+          <!-- Vertical Timeline Line -->
+          <div class="relative before:content-[''] before:absolute before:left-[5px] before:top-3 before:bottom-3 before:w-[2px] before:bg-slate-200 dark:before:bg-slate-800">
+            ${itemsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // Render checklist items & update progress
+    function renderChecklist() {
+      const container = document.getElementById('checklistItems');
+      let total = 0;
+      let done = 0;
+
+      container.innerHTML = checklistData.map(group => {
+        const itemsHtml = group.items.map(item => {
+          total++;
+          const isChecked = !!checkedState[item.id];
+          if (isChecked) done++;
+
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+              isChecked
+                ? 'bg-emerald-50/60 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
+                : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/70 hover:border-amber-400 dark:hover:border-amber-500/50'
+            }">
+              <input type="checkbox" data-check-id="${item.id}" ${isChecked ? 'checked' : ''} class="mt-1 w-5 h-5 rounded accent-amber-500 cursor-pointer shrink-0">
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-semibold transition-colors ${isChecked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}">${item.label}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.note}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">${group.category}</h3>
+            <div class="space-y-2">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update progress UI
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${done} of ${total} done`;
+      document.getElementById('checklistBadge').textContent = `${done}/${total}`;
+
+      // Attach checkbox listeners
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-check-id');
+          checkedState[id] = e.target.checked;
+          saveChecklistState();
+          renderChecklist();
+        });
+      });
+    }
+
+    // Switch active tab view
+    function setTab(tab) {
+      activeTab = tab;
+      const itineraryContainer = document.getElementById('itineraryContainer');
+      const checklistContainer = document.getElementById('checklistContainer');
+
+      // Update button styles
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tab;
+        if (isActive) {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow-sm shadow-amber-500/20 inline-flex items-center gap-1.5';
+        } else {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5';
+        }
+      });
+
+      if (tab === 'checklist') {
+        itineraryContainer.classList.add('hidden');
+        checklistContainer.classList.remove('hidden');
+        renderChecklist();
+      } else {
+        checklistContainer.classList.add('hidden');
+        itineraryContainer.classList.remove('hidden');
+        if (tab === 'all') {
+          itineraryContainer.innerHTML = itineraryData.map(renderDayCard).join('');
+        } else {
+          const selected = itineraryData.find(d => d.id === tab);
+          itineraryContainer.innerHTML = selected ? renderDayCard(selected) : '';
+        }
+      }
+    }
+
+    // Theme management
+    function initTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      } catch (e) {}
+
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    }
+
+    // Checklist reset confirmation flow (no alert/confirm)
+    function initResetControls() {
+      const resetBtn = document.getElementById('resetChecklistBtn');
+      const confirmBox = document.getElementById('resetConfirmBox');
+      const cancelBtn = document.getElementById('cancelResetBtn');
+      const confirmBtn = document.getElementById('confirmResetBtn');
+
+      resetBtn.addEventListener('click', () => {
+        confirmBox.classList.remove('hidden');
+      });
+      cancelBtn.addEventListener('click', () => {
+        confirmBox.classList.add('hidden');
+      });
+      confirmBtn.addEventListener('click', () => {
+        checkedState = {};
+        saveChecklistState();
+        confirmBox.classList.add('hidden');
+        renderChecklist();
+      });
+    }
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initResetControls();
+      renderChecklist(); // Update badge count immediately
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.getAttribute('data-tab')));
+      });
+      setTab('day1');
+    });
+  </script>
+</body>
+</html>
