@@ -15,12 +15,6 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
-          colors: {
-            nycNavy: '#0f172a',
-            nycSlate: '#1e293b',
-            nycGold: '#f59e0b',
-            nycAmber: '#fbbf24',
-          }
         }
       }
     }
@@ -30,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Smooth scrolling and subtle scrollbar styling for horizontal tab bar */
+    /* Hide scrollbar for clean horizontal tab bar on mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -60,7 +54,7 @@
         <div>
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 mb-1.5">
             <span>🗽</span>
-            <span>Dec 29 – Jan 2</span>
+            <span>Dec 29, 2026 – Jan 2, 2027</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             NYC New Year's Trip
@@ -84,11 +78,11 @@
         <!-- Theme Toggle Button -->
         <button id="themeToggle" aria-label="Toggle dark and light mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors shrink-0">
           <!-- Sun icon (shown in dark mode) -->
-          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
           </svg>
           <!-- Moon icon (shown in light mode) -->
-          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </button>
@@ -104,7 +98,7 @@
         <button data-tab="all" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">All Days</button>
         <button data-tab="checklist" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-1.5">
           <span>Checklist</span>
-          <span id="checklistBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">0/8</span>
+          <span id="checklistBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">0/9</span>
         </button>
       </nav>
     </div>
@@ -121,10 +115,10 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-white">Pre-Trip Checklist</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Saved automatically on this device.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Progress saves automatically on this device.</p>
           </div>
           <div class="flex items-center gap-3">
-            <span id="progressText" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 of 8 done</span>
+            <span id="progressText" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 of 9 done</span>
             <button id="resetChecklistBtn" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
               Reset
             </button>
@@ -136,7 +130,7 @@
           <div id="progressBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
 
-        <!-- Inline Reset Confirmation (replaces confirm()) -->
+        <!-- Inline Reset Confirmation (no alert/confirm) -->
         <div id="resetConfirmBox" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
           <span class="text-sm text-amber-900 dark:text-amber-200 font-medium">Clear all checked items?</span>
           <div class="flex items-center gap-2">
@@ -151,7 +145,7 @@
     </section>
   </main>
 
-  <!-- Subtle Footer -->
+  <!-- Footer -->
   <footer class="max-w-3xl mx-auto px-4 pb-10 text-center text-xs text-slate-500 dark:text-slate-500">
     <p>Bookmark this page on your phone for quick access on the go.</p>
     <p class="mt-1">Tip: Use "Add to Home Screen" in Safari or Chrome for an app-like experience.</p>
@@ -159,286 +153,305 @@
 
   <!-- App Logic -->
   <script>
+    // Category Badge Styling Map
+    const categoryStyles = {
+      'Food': 'bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300 border-orange-200 dark:border-orange-500/30',
+      'Coffee': 'bg-stone-200 text-stone-800 dark:bg-stone-600/30 dark:text-stone-200 border-stone-300 dark:border-stone-500/40',
+      'Show': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
+      'Sightseeing': 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300 border-sky-200 dark:border-sky-500/30',
+      'CityPASS': 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border-amber-300/70 dark:border-amber-500/40',
+      'Transit': 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border-indigo-200 dark:border-indigo-500/30',
+    };
+
     // Structured Itinerary Data
     const itineraryData = [
       {
         id: 'day1',
         label: 'Day 1',
-        dateTitle: 'Day 1 — Tue, Dec 29',
+        dateTitle: 'DAY 1 — Tue, Dec 29',
         subtitle: 'Midtown Arrival & Show Night',
-        area: 'Midtown West & Theater District',
+        focus: 'Midtown West & Theater District (All on foot)',
         emoji: '🎭',
         items: [
           {
             time: '12:00 – 2:30 PM',
             title: 'Arrive in NYC & Check In',
-            desc: 'Transfer to New York Hilton Midtown (1335 6th Ave), check in or drop bags.',
-            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY',
-            badges: []
+            location: 'New York Hilton Midtown (1335 6th Ave)',
+            notes: 'Drop bags or check in.',
+            category: 'Transit',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY'
           },
           {
             time: 'Early Afternoon (Lunch)',
-            title: "Quick Lunch: Los Tacos No. 1 or Joe's Pizza",
-            desc: "Grab a fast, casual bite at Los Tacos No. 1 (Times Square, 229 W 43rd St) or Joe's Pizza (1435 Broadway) on your walk south toward Times Square.",
-            mapQuery: 'Los Tacos No 1 229 W 43rd St New York NY',
-            badges: []
+            title: "Quick Lunch at Los Tacos No. 1 or Joe's Pizza",
+            location: "Los Tacos No. 1 (229 W 43rd St) or Joe's Pizza (1435 Broadway)",
+            notes: 'Fast, casual lunch on the walk south toward Times Square so you stay hungry for Din Tai Fung.',
+            category: 'Food',
+            mapQuery: 'Los Tacos No 1 229 W 43rd St New York NY'
           },
           {
             time: 'Late Afternoon',
             title: 'Times Square & Central Perk Coffee Co.',
-            desc: 'Friends-themed break & orange couch photo (20 Times Square).',
-            mapQuery: 'Central Perk Coffee Co 20 Times Square New York NY',
-            badges: []
+            location: '20 Times Square',
+            notes: 'Friends-themed coffee break and photo on the orange couch (open 8:00 AM – 11:00 PM).',
+            category: 'Coffee',
+            mapQuery: 'Central Perk Coffee Co 20 Times Square New York NY'
           },
           {
-            time: '5:00 PM',
-            title: 'Dinner at Din Tai Fung',
-            desc: '1633 Broadway — advance reservation strongly recommended.',
-            mapQuery: 'Din Tai Fung 1633 Broadway New York NY',
-            badges: []
+            time: '5:00 PM (Dinner)',
+            title: 'Din Tai Fung',
+            location: '1633 Broadway',
+            notes: 'Famous soup dumplings (open 9:00 AM – 12:00 AM; advance reservation strongly recommended).',
+            category: 'Food',
+            mapQuery: 'Din Tai Fung 1633 Broadway New York NY'
           },
           {
-            time: '7:00 PM',
-            title: "It's a Wonderful Life",
-            desc: 'Broadhurst Theatre (235 W 44th St).',
-            mapQuery: 'Broadhurst Theatre 235 W 44th St New York NY',
-            badges: ['Confirmed Show']
+            time: '7:00 PM (Show)',
+            title: "It's a Wonderful Life: A Live Radio Play",
+            location: 'Broadhurst Theatre (235 W 44th St)',
+            notes: 'Confirmed show.',
+            category: 'Show',
+            mapQuery: 'Broadhurst Theatre 235 W 44th St New York NY'
           }
         ]
       },
       {
         id: 'day2',
         label: 'Day 2',
-        dateTitle: 'Day 2 — Wed, Dec 30',
-        subtitle: 'Central Park, Theater & Midtown South',
-        area: 'All on foot',
+        dateTitle: 'DAY 2 — Wed, Dec 30',
+        subtitle: 'Central Park, Theater District & Midtown South',
+        focus: 'Central Park → Theater District → 34th Street (All on foot)',
         emoji: '🌳',
         items: [
           {
             time: '8:45 AM (Coffee)',
             title: 'Blank Street Coffee',
-            desc: '826 7th Ave — moved here from Day 1, right on your walk north to Central Park.',
-            mapQuery: 'Blank Street Coffee 826 7th Ave New York NY',
-            badges: []
+            location: '826 7th Ave',
+            notes: 'Quick coffee on the walk north to Central Park (open 6:30 AM – 6:00 PM).',
+            category: 'Coffee',
+            mapQuery: 'Blank Street Coffee 826 7th Ave New York NY'
           },
           {
             time: '9:00 – 11:30 AM',
             title: 'Central Park',
-            desc: 'Lower loop highlights: the Pond, the Mall, and Bethesda Terrace.',
-            mapQuery: 'Bethesda Terrace Central Park New York NY',
-            badges: []
+            location: 'Enter at 59th St & 6th Ave',
+            notes: 'Relaxed morning stroll through the lower loop (the Pond, the Mall, Bethesda Terrace). Open 6:00 AM – 1:00 AM.',
+            category: 'Sightseeing',
+            mapQuery: 'Central Park 59th St and 6th Ave New York NY'
           },
           {
             time: '11:30 AM – 1:30 PM',
-            title: 'Lunch & Warm-Up Break',
-            desc: 'Relaxed lunch in Midtown before your matinee show.',
-            mapQuery: '',
-            badges: []
+            title: 'Midtown Lunch & Warm-Up Break',
+            location: 'Near hotel / Theater District',
+            notes: 'Relax before your matinee.',
+            category: 'Food',
+            mapQuery: 'Theater District New York NY'
           },
           {
-            time: '2:00 PM',
+            time: '2:00 PM (Show)',
             title: 'The Outsiders',
-            desc: 'Bernard B. Jacobs Theatre (242 W 45th St).',
-            mapQuery: 'Bernard B Jacobs Theatre 242 W 45th St New York NY',
-            badges: ['Confirmed Show']
+            location: 'Bernard B. Jacobs Theatre (242 W 45th St)',
+            notes: 'Confirmed matinee show.',
+            category: 'Show',
+            mapQuery: 'Bernard B Jacobs Theatre 242 W 45th St New York NY'
           },
           {
             time: 'Late Afternoon Snack',
             title: 'Liberty Bagels Midtown',
-            desc: '260 W 35th St (open 6:00 AM – 5:00 PM Mon–Fri) — right on your walk south before heading east to the Empire State Building.',
-            mapQuery: 'Liberty Bagels Midtown 260 W 35th St New York NY',
-            badges: []
+            location: '260 W 35th St',
+            notes: 'Hand-rolled bagels right on your route to the Empire State Building (closes at 5:00 PM Mon–Fri).',
+            category: 'Food',
+            mapQuery: 'Liberty Bagels Midtown 260 W 35th St New York NY'
           },
           {
-            time: 'Late Afternoon / Evening',
+            time: 'Evening (CityPASS #1)',
             title: 'Empire State Building',
-            desc: '20 W 34th St — extended holiday hours 8:00 AM – 1:00 AM. Reserve timed entry in My CityPASS® app.',
-            mapQuery: 'Empire State Building 20 W 34th St New York NY',
-            badges: ['CityPASS #1']
+            location: '20 W 34th St',
+            notes: 'Extended holiday hours typically 8:00 AM – 1:00 AM. Reserve sunset/evening timed entry in My CityPASS® app.',
+            category: 'CityPASS',
+            mapQuery: 'Empire State Building 20 W 34th St New York NY'
           },
           {
             time: 'Dinner',
             title: 'Relaxed Dinner in Midtown',
-            desc: 'Unwind near the Empire State Building or back by your hotel.',
-            mapQuery: '',
-            badges: []
+            location: 'Near Empire State Building or back up near Hilton Midtown',
+            notes: 'Keep it easy and local after a full day.',
+            category: 'Food',
+            mapQuery: 'Empire State Building New York NY'
           }
         ]
       },
       {
         id: 'day3',
         label: 'Day 3',
-        dateTitle: 'Day 3 — Thu, Dec 31 (NYE)',
-        subtitle: 'Uptown & Downtown Food Tour',
-        area: 'Avoids Midtown NYE barricades',
+        dateTitle: "DAY 3 — Thu, Dec 31 (New Year's Eve)",
+        subtitle: 'Uptown, 9/11 & Downtown Food Tour',
+        focus: 'Upper West Side → Financial District → Chinatown / Little Italy / LES (Keeps you clear of Midtown NYE barricades)',
         emoji: '🥪',
         items: [
           {
             time: 'Morning',
-            title: "Tom's Restaurant / Seinfeld Diner",
-            desc: '2880 Broadway — classic Morningside Heights breakfast/brunch.',
-            mapQuery: 'Toms Restaurant 2880 Broadway New York NY',
-            badges: []
+            title: "Tom's Restaurant (Seinfeld Diner)",
+            location: '2880 Broadway',
+            notes: "Classic diner breakfast/brunch in Morningside Heights (open 7:00 AM – 10:30 PM). Optional UWS add-ons: Zabar's (2245 Broadway) or Charles Pan-Fried Chicken (146 W 72nd St).",
+            category: 'Food',
+            mapQuery: 'Toms Restaurant 2880 Broadway New York NY'
           },
           {
-            time: 'Morning Add-On',
-            title: "Zabar's",
-            desc: '2245 Broadway — iconic Upper West Side market for bagels & snacks.',
-            mapQuery: 'Zabars 2245 Broadway New York NY',
-            badges: ['Optional']
-          },
-          {
-            time: 'Morning Add-On',
-            title: 'Charles Pan-Fried Chicken',
-            desc: '146 W 72nd St — legendary Upper West Side comfort food.',
-            mapQuery: 'Charles Pan-Fried Chicken 146 W 72nd St New York NY',
-            badges: ['Optional']
-          },
-          {
-            time: 'Early Afternoon (~1:00 – 3:00 PM)',
+            time: 'Early Afternoon (CityPASS #3)',
             title: '9/11 Memorial & Museum',
-            desc: '180 Greenwich St (Financial District) — moved from Day 4 to avoid Jan 1 holiday hour uncertainty. Plaza open 8 AM–8 PM.',
-            mapQuery: '9/11 Memorial & Museum 180 Greenwich St New York NY',
-            badges: ['CityPASS #3']
+            location: '180 Greenwich St',
+            notes: 'Moved from Jan 1 to avoid potential NYD shortened hours and lighten Day 4. Outdoor plaza 8:00 AM – 8:00 PM; museum usually 9:00 AM – 7:00 PM. Reserve in My CityPASS® app.',
+            category: 'CityPASS',
+            mapQuery: '9/11 Memorial & Museum 180 Greenwich St New York NY'
           },
           {
-            time: 'Late Afternoon',
+            time: 'Afternoon',
             title: 'Explore Chinatown & Little Italy',
-            desc: 'Walk or hop one subway stop east to wander the festive neighborhood streets.',
-            mapQuery: 'Little Italy Mulberry St New York NY',
-            badges: []
+            location: 'Chinatown / Little Italy, Lower Manhattan',
+            notes: "Walk or hop 1 subway stop east from FiDi. Optional West Village add-on: Faicco's Italian Specialties (260 Bleecker St, closes 6 PM).",
+            category: 'Sightseeing',
+            mapQuery: 'Little Italy Mulberry St New York NY'
           },
           {
-            time: 'Afternoon Add-On',
-            title: "Faicco's Italian Specialties",
-            desc: '260 Bleecker St (West Village) — famous takeout Italian hero to split.',
-            mapQuery: 'Faiccos Italian Specialties 260 Bleecker St New York NY',
-            badges: ['Optional']
-          },
-          {
-            time: 'Late Afternoon Coffee',
+            time: 'Afternoon Coffee',
             title: 'Caffe Paradiso',
-            desc: '202B Elizabeth St (Nolita) — closes at 5:30 PM. Cozy afternoon espresso break.',
-            mapQuery: 'Caffe Paradiso 202B Elizabeth St New York NY',
-            badges: []
+            location: '202B Elizabeth St (Nolita)',
+            notes: 'Open 8:00 AM – 5:30 PM.',
+            category: 'Coffee',
+            mapQuery: 'Caffe Paradiso 202B Elizabeth St New York NY'
           },
           {
             time: 'Late Lunch / Early Dinner',
             title: "Katz's Delicatessen",
-            desc: '205 E Houston St — iconic Lower East Side pastrami on rye.',
-            mapQuery: 'Katzs Delicatessen 205 E Houston St New York NY',
-            badges: []
-          },
-          {
-            time: 'Late Lunch Add-On',
-            title: 'Russ & Daughters',
-            desc: '179 E Houston St — closes at 4:00 PM. Just half a block west of Katz’s.',
-            mapQuery: 'Russ and Daughters 179 E Houston St New York NY',
-            badges: ['Optional']
+            location: '205 E Houston St',
+            notes: 'Open 8:00 AM – 11:00 PM. Optional add-on: Russ & Daughters (179 E Houston St, closes 4 PM) is half a block west.',
+            category: 'Food',
+            mapQuery: 'Katzs Delicatessen 205 E Houston St New York NY'
           },
           {
             time: 'Evening',
             title: 'Return to Midtown',
-            desc: 'Head back ahead of New Year’s Eve street closures and barricades.',
-            mapQuery: '',
-            badges: []
+            location: 'New York Hilton Midtown (1335 6th Ave)',
+            notes: "Head back ahead of New Year's Eve street closures.",
+            category: 'Transit',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY'
           }
         ]
       },
       {
         id: 'day4',
         label: 'Day 4',
-        dateTitle: "Day 4 — Fri, Jan 1 (New Year's Day)",
-        subtitle: 'Sunrise Bridge, Icons & Rockettes',
-        area: 'Brooklyn → Lower Manhattan → Midtown',
+        dateTitle: "DAY 4 — Fri, Jan 1 (New Year's Day)",
+        subtitle: 'Sunrise Bridge, Ferry, Brooklyn Lunch & Rockettes',
+        focus: 'Brooklyn Bridge / Battery Park / Brooklyn Heights → Midtown',
         emoji: '🎆',
         items: [
           {
-            time: '6:15 AM',
-            title: 'Leave Hotel for Brooklyn',
-            desc: 'F train from 57th St to York St, or cab/rideshare to the Brooklyn side.',
-            mapQuery: 'York St Subway Station Brooklyn NY',
-            badges: []
+            time: '6:15 AM (Transit)',
+            title: 'Leave Hilton Midtown',
+            location: '57th St F Train Station → York St, Brooklyn',
+            notes: 'Take F train from 57th St to York St in Brooklyn (or rideshare to Brooklyn side of bridge). Check NYD holiday subway schedule.',
+            category: 'Transit',
+            mapQuery: 'York St Subway Station Brooklyn NY'
           },
           {
             time: '6:45 – 7:45 AM',
-            title: 'Sunrise Walk: Brooklyn Bridge',
-            desc: 'Walk Brooklyn → Manhattan (sunrise ~7:19 AM). Wear windproof layers!',
-            mapQuery: 'Brooklyn Bridge Pedestrian Walkway Brooklyn NY',
-            badges: []
+            title: 'Brooklyn Bridge Sunrise Walk',
+            location: 'Brooklyn Bridge Pedestrian Walkway',
+            notes: 'Walk Brooklyn → Manhattan for sunrise (~7:19 AM) with the lit-up skyline ahead of you. Wear windproof layers, hat, and gloves.',
+            category: 'Sightseeing',
+            mapQuery: 'Brooklyn Bridge Pedestrian Walkway Brooklyn NY'
           },
           {
             time: '7:45 – 8:30 AM',
-            title: 'Breakfast in Financial District',
-            desc: 'Warm coffee & breakfast on the 15-minute walk south to Battery Park.',
-            mapQuery: 'Battery Park New York NY',
-            badges: []
+            title: 'Coffee & Warm Breakfast in FiDi',
+            location: 'Financial District → Battery Park',
+            notes: 'Along the 15-minute walk south from City Hall Park to Battery Park.',
+            category: 'Coffee',
+            mapQuery: 'Battery Park New York NY'
           },
           {
-            time: 'Morning',
+            time: 'Morning (CityPASS #2)',
             title: 'Statue of Liberty & Ellis Island Ferry',
-            desc: 'Statue City Cruises, Battery Park (8:30 AM – 5:00 PM; last ferry 3:30 PM).',
-            mapQuery: 'Statue City Cruises Battery Park New York NY',
-            badges: ['CityPASS #2']
+            location: 'Statue City Cruises, Battery Park',
+            notes: "Open 8:30 AM – 5:00 PM on New Year's Day (last ferry 3:30 PM). Head straight to authorized security tent.",
+            category: 'CityPASS',
+            mapQuery: 'Statue City Cruises Battery Park New York NY'
           },
           {
-            time: 'Afternoon',
-            title: 'Rest & Warm Up at Hotel',
-            desc: 'Head straight back to New York Hilton Midtown after the ferry to recharge before the evening show.',
-            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY',
-            badges: []
+            time: 'Early Lunch (~12:00 – 1:15 PM)',
+            title: 'Din Soup Dumplings 鼎泰轩',
+            location: '162 Montague St Fl 2, Brooklyn Heights',
+            notes: "Just 1 subway stop (2/3, 4/5, or R train) across from Lower Manhattan. Open daily 11:00 AM – 10:00 PM; double-check NYD holiday hours. Known for truffle soup dumplings & spicy peanut sauce wontons (a fun showdown with Day 1's Din Tai Fung!).",
+            category: 'Food',
+            mapQuery: 'Din Soup Dumplings 162 Montague St Brooklyn NY'
           },
           {
-            time: '7:00 PM',
-            title: 'Radio City Rockettes',
-            desc: 'Radio City Music Hall (1260 6th Ave) — right across from your hotel.',
-            mapQuery: 'Radio City Music Hall 1260 6th Ave New York NY',
-            badges: ['Confirmed Show']
+            time: 'Mid-Afternoon',
+            title: 'Return to New York Hilton Midtown',
+            location: '1335 6th Ave',
+            notes: 'Rest, warm up, and recharge before the evening show.',
+            category: 'Transit',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY'
+          },
+          {
+            time: '7:00 PM (Show)',
+            title: 'Rockettes',
+            location: 'Radio City Music Hall (1260 6th Ave)',
+            notes: 'Right across the street from your hotel.',
+            category: 'Show',
+            mapQuery: 'Radio City Music Hall 1260 6th Ave New York NY'
           },
           {
             time: 'Post-Show',
             title: 'Rockefeller Center Lights',
-            desc: 'Step outside after the show to enjoy the illuminated plaza.',
-            mapQuery: 'Rockefeller Center New York NY',
-            badges: []
+            location: 'Rockefeller Center Plaza',
+            notes: 'Step outside to see the tree and plaza lit up at night.',
+            category: 'Sightseeing',
+            mapQuery: 'Rockefeller Center New York NY'
           }
         ]
       },
       {
         id: 'day5',
         label: 'Day 5',
-        dateTitle: 'Day 5 — Sat, Jan 2',
-        subtitle: 'Midtown Morning, Scoop & Departure',
-        area: 'Midtown',
+        dateTitle: 'DAY 5 — Sat, Jan 2',
+        subtitle: 'Leisurely Midtown Morning & Departure',
+        focus: 'Midtown (Right by your hotel)',
         emoji: '✈️',
         items: [
           {
             time: 'Morning',
-            title: 'Check Out & Daytime Stroll',
-            desc: 'Leave bags at the bell desk and revisit Rockefeller Center for daytime photos.',
-            mapQuery: 'Rockefeller Center New York NY',
-            badges: []
+            title: 'Check Out & Bag Drop',
+            location: 'New York Hilton Midtown (1335 6th Ave)',
+            notes: 'Leave luggage with the Hilton Midtown bell desk.',
+            category: 'Transit',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY'
           },
           {
-            time: 'Farewell Breakfast / Bagels',
+            time: 'Farewell Breakfast',
             title: 'Scoop',
-            desc: '7 E 53rd St (Sat 6:00 AM – 6:00 PM) — right next to Paley Park, ~5–7 min walk east of Hilton Midtown & Rockefeller Center. Upstairs seating, freshly baked NY bagels, cream cheeses, coffee & banana lattes.',
-            mapQuery: 'Scoop 7 E 53rd St New York NY',
-            badges: []
+            location: '7 E 53rd St',
+            notes: 'Midtown East bagel spot with cozy upstairs seating next to Paley Park (open 6:00 AM – 6:00 PM Sat). Optional coffee stop: Blank Street Coffee (30 W 57th St).',
+            category: 'Food',
+            mapQuery: 'Scoop 7 E 53rd St New York NY'
           },
           {
-            time: 'Coffee',
-            title: 'Blank Street Coffee',
-            desc: '30 W 57th St (Sat 7:30 AM – 6:00 PM) — final coffee just north of the hotel.',
-            mapQuery: 'Blank Street Coffee 30 W 57th St New York NY',
-            badges: ['Optional']
+            time: 'Morning Stroll',
+            title: 'Daytime Rockefeller Center Photos',
+            location: 'Rockefeller Center',
+            notes: 'Daytime Rockefeller Center photos and relaxed Midtown walk.',
+            category: 'Sightseeing',
+            mapQuery: 'Rockefeller Center New York NY'
           },
           {
-            time: '12:30 – 1:00 PM',
-            title: 'Head to the Airport',
-            desc: 'Retrieve luggage & depart to arrive by 2:00 PM for your 4:00 PM flight.',
-            mapQuery: '',
-            badges: []
+            time: '12:30 – 1:00 PM (Transit)',
+            title: 'Retrieve Luggage & Head to Airport',
+            location: 'Hilton Midtown → Airport',
+            notes: 'Arrive by 2:00 PM for your 4:00 PM flight.',
+            category: 'Transit',
+            mapQuery: 'New York Hilton Midtown 1335 6th Ave New York NY'
           }
         ]
       }
@@ -449,35 +462,34 @@
       {
         category: 'Bookings & Reservations',
         items: [
-          { id: 'c1', label: 'Reserve Empire State Building timed entry (Dec 30)', note: 'My CityPASS app' },
-          { id: 'c2', label: 'Reserve Statue City Cruises ferry slot (Jan 1 morning)', note: 'My CityPASS app' },
-          { id: 'c3', label: 'Reserve 9/11 Memorial Museum timed entry (Dec 31 early afternoon)', note: 'My CityPASS app' },
-          { id: 'c4', label: 'Book dinner reservation at Din Tai Fung (Dec 29, 5:00 PM)', note: '1633 Broadway' },
-          { id: 'c5', label: "Double-check all 3 show tickets & QR codes", note: "It's a Wonderful Life, The Outsiders, Rockettes" }
+          { id: 'c1', label: 'Reserve Empire State Building timed entry (Dec 30)', note: 'Use the My CityPASS® app; sunset/evening slots fill up fast during holiday week.' },
+          { id: 'c2', label: 'Reserve Statue City Cruises ferry slot (Jan 1 morning)', note: 'Book in My CityPASS® app; head straight to the authorized Battery Park security tent.' },
+          { id: 'c3', label: 'Reserve 9/11 Memorial Museum entry (Dec 31 afternoon)', note: 'Moved to Day 3; lock in timed entry in My CityPASS® app.' },
+          { id: 'c4', label: 'Book dinner reservation at Din Tai Fung (Dec 29, 5:00 PM)', note: '1633 Broadway — leaves comfortable time before the 7:00 PM Broadhurst Theatre show.' },
+          { id: 'c5', label: "Confirm New Year's Day hours for Din Soup Dumplings (Jan 1)", note: '162 Montague St Fl 2, Brooklyn Heights.' },
+          { id: 'c6', label: 'Double-check all 3 show tickets & QR codes', note: "It's a Wonderful Life (Dec 29), The Outsiders (Dec 30), Rockettes (Jan 1)." }
         ]
       },
       {
         category: 'Transit & Logistics',
         items: [
-          { id: 'c6', label: "Check NYC subway holiday schedule for New Year's Day morning", note: 'F train 57th St → York St' },
-          { id: 'c7', label: 'Plan airport transfer for Day 5 (Jan 2, 12:30–1:00 PM)', note: 'Arrive by 2:00 PM for 4:00 PM flight' }
+          { id: 'c7', label: "Check NYC subway holiday schedule for New Year's Day morning", note: 'Confirm F train frequency from 57th St to York St for the 6:15 AM Brooklyn Bridge departure.' },
+          { id: 'c8', label: 'Plan airport transfer for Day 5 (Jan 2, 12:30–1:00 PM)', note: 'Allow buffer to arrive at the airport by 2:00 PM for your 4:00 PM flight.' }
         ]
       },
       {
         category: 'Packing',
         items: [
-          { id: 'c8', label: 'Pack windproof layers, hat, gloves, and scarf', note: 'For the sunrise Brooklyn Bridge walk' }
+          { id: 'c9', label: 'Pack windproof layers, hat, gloves, and scarf', note: 'Essential for the exposed sunrise walk across the Brooklyn Bridge on Jan 1.' }
         ]
       }
     ];
 
-    const STORAGE_KEY_CHECKLIST = 'nyc_trip_checklist_v1';
+    const STORAGE_KEY_CHECKLIST = 'nyc_trip_checklist_v2';
     const STORAGE_KEY_THEME = 'nyc_trip_theme_v1';
 
-    let activeTab = 'day1';
     let checkedState = loadChecklistState();
 
-    // Load saved checklist state from localStorage safely
     function loadChecklistState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY_CHECKLIST);
@@ -491,28 +503,17 @@
       try {
         localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checkedState));
       } catch (e) {
-        // Ignore storage errors (e.g., private browsing)
+        // Ignore storage errors
       }
     }
 
-    // Badge styling helper
-    function renderBadge(badgeText) {
-      if (badgeText.startsWith('CityPASS')) {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-300/70 dark:border-amber-500/40">${badgeText}</span>`;
-      }
-      if (badgeText === 'Confirmed Show') {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-500/40">🎟️ ${badgeText}</span>`;
-      }
-      if (badgeText === 'Optional') {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Optional</span>`;
-      }
-      return '';
+    function renderCategoryBadge(category) {
+      const cls = categoryStyles[category] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${cls}">${category}</span>`;
     }
 
-    // Render a single day card
     function renderDayCard(day) {
       const itemsHtml = day.items.map(item => {
-        const isOptional = item.badges.includes('Optional');
         const mapBtn = item.mapQuery
           ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 dark:bg-slate-800 dark:hover:bg-amber-500/20 dark:text-slate-300 dark:hover:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors">
                <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -523,21 +524,20 @@
              </a>`
           : '';
 
-        const badgesHtml = item.badges.map(renderBadge).join(' ');
-
         return `
-          <div class="relative pl-6 pb-5 last:pb-0 group">
+          <div class="relative pl-6 pb-5 last:pb-0">
             <!-- Timeline Dot -->
-            <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full ${isOptional ? 'bg-slate-300 dark:bg-slate-600' : 'bg-amber-500 ring-4 ring-amber-500/15'}"></div>
-            <div class="p-3.5 sm:p-4 rounded-xl border transition-colors ${isOptional ? 'bg-slate-50/70 dark:bg-slate-900/40 border-dashed border-slate-300 dark:border-slate-700/80' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">
+            <div class="absolute left-0 top-2 w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-500/15"></div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">${item.time}</span>
-                    ${badgesHtml}
+                    ${renderCategoryBadge(item.category)}
                   </div>
                   <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${item.title}</h3>
-                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.desc}</p>
+                  <p class="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">${item.location}</p>
+                  <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.notes}</p>
                 </div>
                 ${mapBtn}
               </div>
@@ -548,20 +548,17 @@
 
       return `
         <article class="fade-in bg-slate-100/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6">
-          <div class="flex items-center gap-3 mb-5">
+          <div class="flex items-start gap-3 mb-5">
             <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 flex items-center justify-center text-2xl shrink-0">
               ${day.emoji}
             </div>
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${day.dateTitle}</h2>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                <span class="font-medium text-slate-800 dark:text-slate-200">${day.subtitle}</span>
-                <span class="mx-1.5 opacity-50">•</span>
-                <span>${day.area}</span>
-              </p>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">${day.subtitle}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Focus: ${day.focus}</p>
             </div>
           </div>
-          <!-- Vertical Timeline Line -->
+          <!-- Vertical Timeline -->
           <div class="relative before:content-[''] before:absolute before:left-[5px] before:top-3 before:bottom-3 before:w-[2px] before:bg-slate-200 dark:before:bg-slate-800">
             ${itemsHtml}
           </div>
@@ -569,7 +566,6 @@
       `;
     }
 
-    // Render checklist items & update progress
     function renderChecklist() {
       const container = document.getElementById('checklistItems');
       let total = 0;
@@ -606,13 +602,11 @@
         `;
       }).join('');
 
-      // Update progress UI
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
       document.getElementById('progressBar').style.width = `${pct}%`;
       document.getElementById('progressText').textContent = `${done} of ${total} done`;
       document.getElementById('checklistBadge').textContent = `${done}/${total}`;
 
-      // Attach checkbox listeners
       container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', (e) => {
           const id = e.target.getAttribute('data-check-id');
@@ -623,13 +617,10 @@
       });
     }
 
-    // Switch active tab view
     function setTab(tab) {
-      activeTab = tab;
       const itineraryContainer = document.getElementById('itineraryContainer');
       const checklistContainer = document.getElementById('checklistContainer');
 
-      // Update button styles
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.getAttribute('data-tab') === tab;
         if (isActive) {
@@ -655,7 +646,6 @@
       }
     }
 
-    // Theme management
     function initTheme() {
       let savedTheme = null;
       try {
@@ -676,19 +666,14 @@
       });
     }
 
-    // Checklist reset confirmation flow (no alert/confirm)
     function initResetControls() {
       const resetBtn = document.getElementById('resetChecklistBtn');
       const confirmBox = document.getElementById('resetConfirmBox');
       const cancelBtn = document.getElementById('cancelResetBtn');
       const confirmBtn = document.getElementById('confirmResetBtn');
 
-      resetBtn.addEventListener('click', () => {
-        confirmBox.classList.remove('hidden');
-      });
-      cancelBtn.addEventListener('click', () => {
-        confirmBox.classList.add('hidden');
-      });
+      resetBtn.addEventListener('click', () => confirmBox.classList.remove('hidden'));
+      cancelBtn.addEventListener('click', () => confirmBox.classList.add('hidden'));
       confirmBtn.addEventListener('click', () => {
         checkedState = {};
         saveChecklistState();
@@ -697,11 +682,10 @@
       });
     }
 
-    // Initialize App
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
       initResetControls();
-      renderChecklist(); // Update badge count immediately
+      renderChecklist();
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => setTab(btn.getAttribute('data-tab')));
       });
